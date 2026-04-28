@@ -1,46 +1,38 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Login from './pages/Login';
-import AdminDashboard from './pages/admin';
-import CitizenDashboard from './pages/citizen';
-import ObserverDashboard from './pages/observer';
-import AnalystDashboard from './pages/analyst';
-import ProtectedRoute from './components/ProtectedRoute';
-import './styles/global.css';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import Login from './pages/Login.jsx';
+import ReportIssue from './pages/ReportIssue.jsx';
+import CitizenDashboard from './pages/citizen.jsx';
+import AdminDashboard from './pages/admin.jsx';
+import AnalystDashboard from './pages/analyst.jsx';
+import ObserverDashboard from './pages/observer.jsx';
+import DiscussionForum from './pages/DiscussionForum.jsx';
+import ReportsAnalytics from './pages/ReportsAnalytics.jsx';
+import MonitorStations from './pages/MonitorStations.jsx';
+import EnrollVoter from './pages/EnrollVoter.jsx';
+import AdminUsers from './pages/AdminUsers.jsx';
+import AdminIssues from './pages/AdminIssues.jsx';
 
 function App() {
   return (
-    <>
-      <Router>
-        <Routes>
-          <Route path="/" element={<Login />} />
-          
-          <Route path="/admin" element={
-            <ProtectedRoute allowedRole="Admin">
-              <AdminDashboard />
-            </ProtectedRoute>
-          } />
-          
-          <Route path="/citizen" element={
-            <ProtectedRoute allowedRole="Citizen">
-              <CitizenDashboard />
-            </ProtectedRoute>
-          } />
-          
-          <Route path="/observer" element={
-            <ProtectedRoute allowedRole="Election Observer">
-              <ObserverDashboard />
-            </ProtectedRoute>
-          } />
-          
-          <Route path="/analyst" element={
-            <ProtectedRoute allowedRole="Data Analyst">
-              <AnalystDashboard />
-            </ProtectedRoute>
-          } />
-        </Routes>
-      </Router>
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Navigate to="/login" replace />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/report-issue" element={<ReportIssue />} />
+        <Route path="/citizen" element={<CitizenDashboard />} />
+        <Route path="/admin" element={<AdminDashboard />} />
+        <Route path="/admin/users" element={<AdminUsers />} />
+        <Route path="/admin/issues" element={<AdminIssues />} />
+        <Route path="/analyst" element={<AnalystDashboard />} />
+        <Route path="/observer" element={<ObserverDashboard />} />
+        <Route path="/observer/stations" element={<MonitorStations />} />
+        <Route path="/forum" element={<DiscussionForum />} />
+        <Route path="/reports" element={<ReportsAnalytics />} />
+        <Route path="/enroll-voter" element={<EnrollVoter />} />
+        <Route path="*" element={<Navigate to="/login" replace />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 

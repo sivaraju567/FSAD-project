@@ -1,16 +1,67 @@
-# React + Vite
+﻿# Election Monitoring System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A front-end React application built with Vite for monitoring election activities, supporting role-based dashboards, issue reporting, transparency analytics, and civic engagement features.
 
-Currently, two official plugins are available:
+## Project Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+The app includes:
 
-## React Compiler
+- Home page with election status overview
+- Login page with role selection for Admin, Citizen, Election Observer, and Data Analyst
+- Role-based dashboards for each user type
+- Report Issue page for sharing election concerns
+- Discussion Forum page for civic conversations
+- Reports & Analytics page for data-driven insights
+- Mock data and reusable React components
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Folder structure
 
-## Expanding the ESLint configuration
+```
+src/
+  components/
+  data/
+  layouts/
+  pages/
+  styles/
+  App.jsx
+  main.jsx
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Run locally
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Start the development server:
+
+```bash
+npm run dev
+```
+
+3. Build for production:
+
+```bash
+npm run build
+```
+
+4. View the production build locally:
+
+```bash
+npm run preview
+```
+
+## Sample login credentials
+
+- Admin: `admin` / `admin123`
+- Citizen: `citizen1` / `citizen123`
+- Election Observer: `observer1` / `observer123`
+- Data Analyst: `analyst1` / `analyst123`
+
+## Notes
+
+- This project uses React Router v6 for navigation.
+- No backend is required; all election and user data is mocked in `src/data/electionData.js` and `src/data/users.js`.
+- The interface uses simple modern styling with reusable components to keep the UI clean and consistent.
